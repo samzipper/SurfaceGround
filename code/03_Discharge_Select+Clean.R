@@ -27,7 +27,7 @@ ggplot(df_gc.dc, aes(x = `USGS-07139500`, y = `USGS-07139000`)) +
 
 gc <- df_gc.dc$`USGS-07139000`
 dc <- df_gc.dc$`USGS-07139500`
-Year <- df_gc.dc$Year
+year <- df_gc.dc$Year
 lm_gc.dc <- lm(gc ~ dc + year)
 summary(lm_gc.dc)
 
@@ -89,4 +89,62 @@ ggplot(df_yr_plot, aes(x = Year, y = Q_cfs_mean)) +
        subtitle = paste0("Upstream to downstream, min Q set to ", Q_min))
 
 ggsave(file.path("figures", "03_Discharge_Plot_TimeseriesSelected.png"),
+       width = 20, height = 10, units = "in")
+
+## color palette comparisons
+ggplot(df_yr_plot, aes(x = Year, y = Title, fill = Q_cfs_mean)) +
+  geom_tile() +
+  scale_x_continuous(limits = c(1935, 2025), expand = c(0,0)) +
+  scale_y_discrete(name = "Gage", limits = rev) +
+  scale_fill_viridis_c(option = "H", direction = -1, transform = "log10") +
+  theme(legend.position = "bottom") +
+  labs(title = "Selected Arkansas River Gages in KS",
+       subtitle = paste0("Upstream to downstream, min Q set to ", Q_min))
+ggsave(file.path("figures", "03_Discharge_Plot_RibbonsSelected_ViridisH.png"),
+       width = 20, height = 10, units = "in")
+
+ggplot(df_yr_plot, aes(x = Year, y = Title, fill = Q_cfs_mean)) +
+  geom_tile() +
+  scale_x_continuous(limits = c(1935, 2025), expand = c(0,0)) +
+  scale_y_discrete(name = "Gage", limits = rev) +
+  scale_fill_viridis_c(option = "C", direction = -1, transform = "log10") +
+  theme(legend.position = "bottom") +
+  labs(title = "Selected Arkansas River Gages in KS",
+       subtitle = paste0("Upstream to downstream, min Q set to ", Q_min))
+ggsave(file.path("figures", "03_Discharge_Plot_RibbonsSelected_ViridisC.png"),
+       width = 20, height = 10, units = "in")
+
+ggplot(df_yr_plot, aes(x = Year, y = Title, fill = Q_cfs_mean)) +
+  geom_tile() +
+  scale_x_continuous(limits = c(1935, 2025), expand = c(0,0)) +
+  scale_y_discrete(name = "Gage", limits = rev) +
+  scale_fill_viridis_c(option = "E", direction = -1, transform = "log10") +
+  theme(legend.position = "bottom") +
+  labs(title = "Selected Arkansas River Gages in KS",
+       subtitle = paste0("Upstream to downstream, min Q set to ", Q_min))
+ggsave(file.path("figures", "03_Discharge_Plot_RibbonsSelected_ViridisE.png"),
+       width = 20, height = 10, units = "in")
+
+ggplot(df_yr_plot, aes(x = Year, y = Title, fill = Q_cfs_mean)) +
+  geom_tile() +
+  scale_x_continuous(limits = c(1935, 2025), expand = c(0,0)) +
+  scale_y_discrete(name = "Gage", limits = rev) +
+  scale_fill_viridis_c(option = "F", direction = -1, transform = "log10") +
+  theme(legend.position = "bottom") +
+  labs(title = "Selected Arkansas River Gages in KS",
+       subtitle = paste0("Upstream to downstream, min Q set to ", Q_min))
+ggsave(file.path("figures", "03_Discharge_Plot_RibbonsSelected_ViridisF.png"),
+       width = 20, height = 10, units = "in")
+
+pal <- c("#bd0026", "#fd8d3c", "#ffeda0", "#41b6c4", "#253494")
+
+ggplot(df_yr_plot, aes(x = Year, y = Title, fill = Q_cfs_mean)) +
+  geom_tile() +
+  scale_x_continuous(limits = c(1935, 2025), expand = c(0,0)) +
+  scale_y_discrete(name = "Gage", limits = rev) +
+  scale_fill_continuous(palette = pal, transform = "log10") +
+  theme(legend.position = "bottom") +
+  labs(title = "Selected Arkansas River Gages in KS",
+       subtitle = paste0("Upstream to downstream, min Q set to ", Q_min))
+ggsave(file.path("figures", "03_Discharge_Plot_RibbonsSelected_Custom.png"),
        width = 20, height = 10, units = "in")

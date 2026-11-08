@@ -3,6 +3,7 @@ library(tidyverse)
 library(dataRetrieval)
 library(sf)
 library(patchwork)
+library(readxl)
 
 ## plotting controls
 # ggplot theme
