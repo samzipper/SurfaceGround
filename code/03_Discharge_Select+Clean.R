@@ -148,3 +148,39 @@ ggplot(df_yr_plot, aes(x = Year, y = Title, fill = Q_cfs_mean)) +
        subtitle = paste0("Upstream to downstream, min Q set to ", Q_min))
 ggsave(file.path("figures", "03_Discharge_Plot_RibbonsSelected_Custom.png"),
        width = 20, height = 10, units = "in")
+
+## Option 1 from the meeting
+# we can control:
+#  - start and end year
+#  - number of distinct colors
+#  - color palette used
+#  - how breaks are defined
+#  - what gages to use
+#  - aggregation (monthly, annual, etc)
+year_start <- 1940
+year_end <- 2025
+n_colors <- 12
+pal_custom <- c("#bd0026", "darkorange1", "yellow", "white", "#41b6c4", "#253494")
+
+# proecssing
+pal_interp <- colorRampPalette(pal_custom, space = "Lab", interpolate = "linear")
+pal_n <- pal_interp(n_colors)
+ramp_min <- min(df_yr_plot$Q_cfs_mean) # min: 0.1
+ramp_max <- max(df_yr_plot$Q_cfs_mean) # max: 4020
+color_breaks <- 10^seq(from = log10(ramp_min), to = log10(ramp_max), length.out = n_colors+1)
+
+# binned
+ggplot(df_yr_plot, aes(x = Year, y = Title, 
+                       fill = cut(Q_cfs_mean, 
+                                  breaks = color_breaks,
+                                  include.lowest = TRUE)
+                       )) +
+  geom_tile() +
+  scale_x_continuous(limits = c(year_start, year_end), expand = c(0,0)) +
+  scale_y_discrete(name = "Gage", limits = rev) +
+  scale_fill_manual(name = "Flow [cfs]", values = pal_n) +
+  theme(legend.position = "bottom") +
+  labs(title = "Selected Arkansas River Gages in KS",
+       subtitle = "Upstream to downstream, binned")
+ggsave(file.path("figures", "03_Discharge_Plot_RibbonsSelected_CustomBinned.png"),
+       width = 20, height = 10, units = "in")
